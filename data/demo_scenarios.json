@@ -1,0 +1,107 @@
+[
+  {
+    "id": "salary",
+    "title": "Приоритет — высокий доход",
+    "weights": {
+      "salary_k_rub": "VH",
+      "demand_score": "VL",
+      "growth_score": "VL",
+      "creativity_score": "VL",
+      "remote_score": "VL",
+      "work_life_score": "VL",
+      "education_years": "VL"
+    },
+    "expected_winner_slug": "doctor",
+    "expected_winner": "Врач"
+  },
+  {
+    "id": "demand",
+    "title": "Приоритет — востребованность",
+    "weights": {
+      "salary_k_rub": "VL",
+      "demand_score": "VH",
+      "growth_score": "VL",
+      "creativity_score": "VL",
+      "remote_score": "VL",
+      "work_life_score": "VL",
+      "education_years": "VL"
+    },
+    "expected_winner_slug": "cybersecurity-specialist",
+    "expected_winner": "Специалист по кибербезопасности"
+  },
+  {
+    "id": "growth",
+    "title": "Приоритет — карьерный рост",
+    "weights": {
+      "salary_k_rub": "VL",
+      "demand_score": "VL",
+      "growth_score": "VH",
+      "creativity_score": "VL",
+      "remote_score": "VL",
+      "work_life_score": "VL",
+      "education_years": "VL"
+    },
+    "expected_winner_slug": "renewable-energy-engineer",
+    "expected_winner": "Инженер по возобновляемой энергетике"
+  },
+  {
+    "id": "creativity",
+    "title": "Приоритет — творчество",
+    "weights": {
+      "salary_k_rub": "VL",
+      "demand_score": "VL",
+      "growth_score": "VL",
+      "creativity_score": "VH",
+      "remote_score": "VL",
+      "work_life_score": "VL",
+      "education_years": "VL"
+    },
+    "expected_winner_slug": "ux-ui-designer",
+    "expected_winner": "UX/UI-дизайнер"
+  },
+  {
+    "id": "remote",
+    "title": "Приоритет — удалённая работа",
+    "weights": {
+      "salary_k_rub": "VL",
+      "demand_score": "VL",
+      "growth_score": "VL",
+      "creativity_score": "VL",
+      "remote_score": "VH",
+      "work_life_score": "VL",
+      "education_years": "VL"
+    },
+    "expected_winner_slug": "software-developer",
+    "expected_winner": "Разработчик программного обеспечения"
+  },
+  {
+    "id": "balance",
+    "title": "Приоритет — баланс работы и жизни",
+    "weights": {
+      "salary_k_rub": "VL",
+      "demand_score": "VL",
+      "growth_score": "VL",
+      "creativity_score": "VL",
+      "remote_score": "VL",
+      "work_life_score": "VH",
+      "education_years": "VL"
+    },
+    "expected_winner_slug": "psychologist",
+    "expected_winner": "Психолог"
+  },
+  {
+    "id": "education",
+    "title": "Приоритет — короткая подготовка",
+    "weights": {
+      "salary_k_rub": "VL",
+      "demand_score": "VL",
+      "growth_score": "VL",
+      "creativity_score": "VL",
+      "remote_score": "VL",
+      "work_life_score": "VL",
+      "education_years": "VH"
+    },
+    "expected_winner_slug": "logistician",
+    "expected_winner": "Логист"
+  }
+]

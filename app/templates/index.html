@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Профориентатор — выбери направление{% endblock %}
+{% block content %}
+<section class="hero-section">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> Осознанный выбор будущего</div>
+      <h1>Найди профессию,<br><em>которая подходит</em><br>именно тебе.</h1>
+      <p class="hero-lead">Сравниваем профессии по семи критериям и учитываем, что для тебя действительно важно. Результат рассчитывается методом Fuzzy TOPSIS.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="/recommend">Начать подбор <span>→</span></a>
+        <a class="button button-quiet" href="/professions">Смотреть профессии</a>
+      </div>
+      <div class="hero-proof">
+        <div class="proof-item"><strong>{{ profession_count }}</strong><span>профессий в каталоге</span></div>
+        <div class="proof-divider"></div>
+        <div class="proof-item"><strong>{{ criterion_count }}</strong><span>критериев сравнения</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-label="Иллюстрация выбора карьерного направления">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="hero-center"><span class="center-spark">✳</span><strong>ТВОЙ<br>ВЫБОР</strong><small>данные + предпочтения</small></div>
+      <div class="floating-tag tag-data"><span class="tag-icon">▥</span><span><b>Аналитика</b><small>работа с данными</small></span></div>
+      <div class="floating-tag tag-design"><span class="tag-icon">✳</span><span><b>Дизайн</b><small>создание нового</small></span></div>
+      <div class="floating-tag tag-engineer"><span class="tag-icon">⌘</span><span><b>Инженерия</b><small>решение задач</small></span></div>
+      <div class="floating-tag tag-health"><span class="tag-icon">♡</span><span><b>Медицина</b><small>помощь людям</small></span></div>
+      <div class="visual-note">7 критериев · 1 понятный рейтинг</div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="container">
+    <div class="section-heading">
+      <div><div class="eyebrow">Как это работает</div><h2>Выбор, основанный на твоих приоритетах</h2></div>
+      <p>Не просто тест с готовым ответом. Ты сам задаёшь важность факторов, а алгоритм прозрачно сравнивает варианты.</p>
+    </div>
+    <div class="steps-grid">
+      <article class="step-card"><span class="step-number">01</span><div class="step-icon">☷</div><h3>Задай приоритеты</h3><p>Оцени важность зарплаты, спроса, творчества, удалённой работы и других факторов.</p></article>
+      <article class="step-card"><span class="step-number">02</span><div class="step-icon">◈</div><h3>Сравним профессии</h3><p>Fuzzy TOPSIS учтёт нечёткость предпочтений и нормализует критерии с разными единицами.</p></article>
+      <article class="step-card"><span class="step-number">03</span><div class="step-icon">↗</div><h3>Получи рейтинг</h3><p>Увидишь подходящую профессию, коэффициент близости и весь список альтернатив.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section criteria-section">
+  <div class="container">
+    <div class="eyebrow">Семь критериев</div>
+    <h2>Что учитывается при выборе</h2>
+    <div class="criteria-preview">
+      {% for criterion in criteria %}
+      <div class="criteria-chip"><span class="chip-index">0{{ loop.index }}</span><span>{{ criterion.label }}</span><small>{% if criterion.direction == 'cost' %}минимизировать{% else %}максимизировать{% endif %}</small></div>
+      {% endfor %}
+    </div>
+    <div class="note-line"><span class="note-star">✳</span> Итоговая рекомендация — ориентир для размышления, а не окончательное решение о карьере.</div>
+  </div>
+</section>
+{% endblock %}

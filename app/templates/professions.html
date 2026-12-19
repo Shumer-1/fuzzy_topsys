@@ -1,0 +1,328 @@
+{% extends "base.html" %}
+
+{% block title %}
+Каталог профессий — Профивыбор
+{% endblock %}
+
+
+{% block content %}
+
+
+<section class="page-hero compact-hero">
+
+  <div class="container">
+
+    <div class="eyebrow">
+      Каталог альтернатив
+    </div>
+
+    <h1>
+      Профессии и их характеристики
+    </h1>
+
+    <p>
+      Все варианты, которые участвуют
+      в расчёте Fuzzy TOPSIS.
+      Используй поиск, чтобы быстро найти направление.
+    </p>
+
+    <div class="catalog-meta">
+
+      <span class="meta-dot"></span>
+
+      {{ professions|length }}
+      профессий в PostgreSQL
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<section class="section section-white catalog-section">
+
+  <div class="container">
+
+
+    {% if created %}
+
+    <div
+      class="catalog-message success-message"
+      role="status"
+    >
+
+      Профессия успешно добавлена в PostgreSQL.
+
+    </div>
+
+    {% endif %}
+
+
+    {% if deleted %}
+
+    <div
+      class="catalog-message success-message"
+      role="status"
+    >
+
+      Профессия удалена из PostgreSQL.
+
+    </div>
+
+    {% endif %}
+
+
+    <div class="catalog-toolbar">
+
+
+      <!-- Поиск -->
+
+      <label class="search-box">
+
+        <span>⌕</span>
+
+        <input
+          id="professionSearch"
+          type="search"
+          placeholder="Поиск по названию или сфере..."
+          aria-label="Поиск профессий"
+        >
+
+      </label>
+
+
+      <!-- Кнопка только для администратора -->
+
+      {% if is_admin %}
+
+      <a
+        class="button button-primary admin-add-button"
+        href="/admin/professions/new"
+      >
+
+        ＋ Добавить профессию
+
+      </a>
+
+      {% else %}
+
+      <span class="table-hint">
+        Показатели приведены к единому каталогу
+      </span>
+
+      {% endif %}
+
+
+    </div>
+
+
+    <div class="table-wrap">
+
+
+      <table
+        class="data-table {% if is_admin %}admin-profession-table{% endif %}"
+        id="professionTable"
+      >
+
+
+        <thead>
+
+          <tr>
+
+            <th>Профессия</th>
+
+            <th>
+              Зарплата
+              <br>
+              <small>тыс. руб.</small>
+            </th>
+
+            <th>
+              Спрос
+              <br>
+              <small>из 10</small>
+            </th>
+
+            <th>
+              Рост
+              <br>
+              <small>из 10</small>
+            </th>
+
+            <th>
+              Творчество
+              <br>
+              <small>из 10</small>
+            </th>
+
+            <th>
+              Удалённо
+              <br>
+              <small>из 10</small>
+            </th>
+
+            <th>
+              Баланс
+              <br>
+              <small>из 10</small>
+            </th>
+
+            <th>
+              Обучение
+              <br>
+              <small>лет</small>
+            </th>
+
+
+            {% if is_admin %}
+
+            <th>
+              Действия
+            </th>
+
+            {% endif %}
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+
+          {% for p in professions %}
+
+
+          <tr
+            data-search="{{ (p.name ~ ' ' ~ p.category)|lower }}"
+          >
+
+
+            <td class="profession-cell">
+
+              <strong>
+                {{ p.name }}
+              </strong>
+
+              <small>
+                {{ p.category }}
+              </small>
+
+            </td>
+
+
+            <td>
+              {{ '%.0f'|format(p.salary_k_rub) }}
+            </td>
+
+            <td>
+              {{ '%.1f'|format(p.demand_score) }}
+            </td>
+
+            <td>
+              {{ '%.1f'|format(p.growth_score) }}
+            </td>
+
+            <td>
+              {{ '%.1f'|format(p.creativity_score) }}
+            </td>
+
+            <td>
+              {{ '%.1f'|format(p.remote_score) }}
+            </td>
+
+            <td>
+              {{ '%.1f'|format(p.work_life_score) }}
+            </td>
+
+            <td>
+              {{ '%.1f'|format(p.education_years) }}
+            </td>
+
+
+            <!-- Удаление доступно только администратору -->
+
+            {% if is_admin %}
+
+            <td class="admin-action-cell">
+
+              <form
+                method="post"
+                action="/admin/professions/{{ p.id }}/delete"
+                onsubmit="return confirm('Удалить эту профессию из базы данных?');"
+              >
+
+                <button
+                  class="button button-danger"
+                  type="submit"
+                >
+
+                  Удалить
+
+                </button>
+
+              </form>
+
+            </td>
+
+            {% endif %}
+
+
+          </tr>
+
+
+          {% endfor %}
+
+
+        </tbody>
+
+
+      </table>
+
+
+      <div
+        class="empty-search"
+        id="emptySearch"
+        hidden
+      >
+
+        По вашему запросу профессий не найдено.
+
+      </div>
+
+
+    </div>
+
+
+    <p class="disclaimer">
+
+      Важно: значения в демонстрационной базе условные
+      и служат для проверки сервиса и алгоритма.
+      Это не официальная статистика зарплат или рынка труда.
+
+    </p>
+
+
+    <div class="center-action">
+
+      <a
+        class="button button-primary"
+        href="/recommend"
+      >
+
+        Подобрать профессию по моим приоритетам
+
+        <span>→</span>
+
+      </a>
+
+    </div>
+
+
+  </div>
+
+</section>
+
+
+{% endblock %}

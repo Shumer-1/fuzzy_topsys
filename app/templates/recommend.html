@@ -1,0 +1,284 @@
+{% extends "base.html" %}
+
+{% block title %}
+Подбор профессии — Профивыбор
+{% endblock %}
+
+
+{% block content %}
+
+<section class="page-hero compact-hero">
+
+  <div class="container">
+
+    <div class="eyebrow">
+      Шаг 1 · Твои предпочтения
+    </div>
+
+    <h1>
+      Что для тебя важно в будущей профессии?
+    </h1>
+
+    <p>
+      Укажи относительную важность каждого критерия.
+      Не нужно оценивать профессии — алгоритм возьмёт
+      их показатели из каталога.
+    </p>
+
+  </div>
+
+</section>
+
+
+<section class="section section-white form-section">
+
+  <div class="container form-layout">
+
+
+    <!-- Форма предпочтений -->
+
+    <form
+      class="preference-form"
+      method="post"
+      action="/recommend"
+      id="preferenceForm"
+    >
+
+
+      <div class="form-topline">
+
+        <div>
+
+          <span class="form-kicker">
+            Профиль предпочтений
+          </span>
+
+          <h2>
+            Настрой семь критериев
+          </h2>
+
+        </div>
+
+        <span class="step-pill">
+          7 параметров
+        </span>
+
+      </div>
+
+
+      <div class="preference-list">
+
+
+        {% for criterion in criteria %}
+
+
+        <div class="preference-row">
+
+
+          <!-- Название и описание критерия -->
+
+          <div class="preference-info">
+
+            <label for="{{ criterion.key }}">
+
+              <span class="preference-number">
+                0{{ loop.index }}
+              </span>
+
+              {{ criterion.label }}
+
+            </label>
+
+
+            <p>
+
+              {{ criterion.description }}
+
+              <span class="direction-note">
+
+                {% if criterion.direction == 'cost' %}
+
+                  минимум лучше
+
+                {% else %}
+
+                  максимум лучше
+
+                {% endif %}
+
+              </span>
+
+            </p>
+
+          </div>
+
+
+          <!-- Выбор лингвистической оценки -->
+
+          <div class="preference-select-wrap">
+
+            <select
+              id="{{ criterion.key }}"
+              name="{{ criterion.key }}"
+              class="weight-select"
+              required
+            >
+
+              {% for code, label in weight_labels.items() %}
+
+              <option
+                value="{{ code }}"
+                {% if selected_weights[criterion.key] == code %}
+                selected
+                {% endif %}
+              >
+
+                {{ label }} · {{ code }}
+
+              </option>
+
+              {% endfor %}
+
+            </select>
+
+            <span class="select-arrow">
+              ⌄
+            </span>
+
+          </div>
+
+
+        </div>
+
+
+        {% endfor %}
+
+
+      </div>
+
+
+      <!-- Кнопки управления -->
+
+      <div class="form-actions">
+
+
+        <!--
+          Расчёт доступен обеим авторизованным ролям.
+          Доступ гостей блокируется middleware.
+        -->
+
+        <button
+          class="button button-primary"
+          type="submit"
+        >
+
+          Рассчитать подходящую профессию
+
+          <span>→</span>
+
+        </button>
+
+
+        <button
+          class="button button-quiet"
+          type="button"
+          id="resetWeights"
+        >
+
+          Сбросить к средним
+
+        </button>
+
+
+      </div>
+
+
+    </form>
+
+
+    <!-- Правая информационная панель -->
+
+    <aside class="scale-aside">
+
+
+      <div class="scale-card">
+
+
+        <div class="scale-art">
+          ◉
+        </div>
+
+
+        <h3>
+          Как понимать шкалу?
+        </h3>
+
+
+        <p>
+          Шкала задаёт вес критерия в алгоритме,
+          а не оценку твоих способностей.
+        </p>
+
+
+        <!-- Семь уровней важности -->
+
+        <div class="scale-levels">
+
+
+          {% for code, label in weight_labels.items() %}
+
+
+          <div class="scale-level">
+
+            <span class="scale-code">
+              {{ code }}
+            </span>
+
+            <span>
+              {{ label }}
+            </span>
+
+          </div>
+
+
+          {% endfor %}
+
+
+        </div>
+
+
+        <div class="scale-foot">
+
+          По мере роста важности критерия
+          его влияние на итоговый рейтинг становится сильнее.
+
+        </div>
+
+
+      </div>
+
+
+      <div class="aside-tip">
+
+        <span>✳</span>
+
+        <p>
+
+          Нет правильного набора ответов.
+          Выбирай так, как действительно думаешь сейчас —
+          приоритеты можно изменить и пересчитать результат.
+
+        </p>
+
+      </div>
+
+
+    </aside>
+
+
+  </div>
+
+</section>
+
+
+{% endblock %}

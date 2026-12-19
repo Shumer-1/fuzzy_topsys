@@ -1,0 +1,344 @@
+{% extends "base.html" %}
+
+{% block title %}
+Добавление профессии — Профивыбор
+{% endblock %}
+
+
+{% block content %}
+
+
+<section class="page-hero compact-hero">
+
+  <div class="container">
+
+    <div class="eyebrow">
+      Панель администратора
+    </div>
+
+    <h1>
+      Добавление новой профессии
+    </h1>
+
+    <p>
+      Заполни описание и все семь характеристик.
+      После сохранения профессия появится в PostgreSQL
+      и будет участвовать в Fuzzy TOPSIS.
+    </p>
+
+  </div>
+
+</section>
+
+
+<section class="section section-white admin-form-section">
+
+  <div class="container">
+
+    <div class="admin-form-card">
+
+
+      {% if error %}
+
+      <div
+        class="login-error"
+        role="alert"
+      >
+        {{ error }}
+      </div>
+
+      {% endif %}
+
+
+      <form
+        method="post"
+        action="/admin/professions"
+        class="profession-admin-form"
+      >
+
+
+        <h2>
+          Основная информация
+        </h2>
+
+
+        <div class="admin-fields-grid">
+
+
+          <label>
+
+            Технический идентификатор (slug)
+
+            <input
+              name="slug"
+              type="text"
+              placeholder="например, data-scientist"
+              pattern="[a-z0-9]+(-[a-z0-9]+)*"
+              maxlength="100"
+              required
+            >
+
+            <small>
+              Латинские буквы в нижнем регистре,
+              цифры и дефисы.
+              Идентификатор должен быть уникальным.
+            </small>
+
+          </label>
+
+
+          <label>
+
+            Название профессии
+
+            <input
+              name="name"
+              type="text"
+              maxlength="200"
+              required
+            >
+
+          </label>
+
+
+          <label>
+
+            Категория
+
+            <input
+              name="category"
+              type="text"
+              maxlength="120"
+              placeholder="ИТ и технологии"
+              required
+            >
+
+          </label>
+
+
+        </div>
+
+
+        <label>
+
+          Описание профессии
+
+          <textarea
+            name="description"
+            rows="3"
+            required
+          ></textarea>
+
+        </label>
+
+
+        <label>
+
+          Примеры рабочих задач
+
+          <textarea
+            name="example_tasks"
+            rows="3"
+            required
+          ></textarea>
+
+        </label>
+
+
+        <label>
+
+          Образовательный путь
+
+          <textarea
+            name="education_path"
+            rows="3"
+            required
+          ></textarea>
+
+        </label>
+
+
+        <h2 class="admin-section-title">
+
+          Семь критериев для Fuzzy TOPSIS
+
+        </h2>
+
+
+        <p class="admin-help">
+
+          Зарплата вводится в тысячах рублей в месяц.
+          Пять оценок — по шкале от 1 до 10.
+          Продолжительность обучения — в годах.
+
+        </p>
+
+
+        <div class="admin-fields-grid criteria-input-grid">
+
+
+          <label>
+
+            Зарплата, тыс. руб./мес.
+
+            <input
+              name="salary_k_rub"
+              type="number"
+              min="0.1"
+              step="0.1"
+              required
+            >
+
+          </label>
+
+
+          <label>
+
+            Востребованность, 1–10
+
+            <input
+              name="demand_score"
+              type="number"
+              min="1"
+              max="10"
+              step="0.1"
+              required
+            >
+
+          </label>
+
+
+          <label>
+
+            Карьерный рост, 1–10
+
+            <input
+              name="growth_score"
+              type="number"
+              min="1"
+              max="10"
+              step="0.1"
+              required
+            >
+
+          </label>
+
+
+          <label>
+
+            Творчество, 1–10
+
+            <input
+              name="creativity_score"
+              type="number"
+              min="1"
+              max="10"
+              step="0.1"
+              required
+            >
+
+          </label>
+
+
+          <label>
+
+            Удалённая работа, 1–10
+
+            <input
+              name="remote_score"
+              type="number"
+              min="1"
+              max="10"
+              step="0.1"
+              required
+            >
+
+          </label>
+
+
+          <label>
+
+            Баланс работы и жизни, 1–10
+
+            <input
+              name="work_life_score"
+              type="number"
+              min="1"
+              max="10"
+              step="0.1"
+              required
+            >
+
+          </label>
+
+
+          <label>
+
+            Продолжительность обучения, лет
+
+            <input
+              name="education_years"
+              type="number"
+              min="0.1"
+              step="0.1"
+              required
+            >
+
+          </label>
+
+
+        </div>
+
+
+        <label>
+
+          Примечание к данным (необязательно)
+
+          <textarea
+            name="data_note"
+            rows="2"
+            placeholder="Источник или пояснение к демонстрационным значениям"
+          ></textarea>
+
+        </label>
+
+
+        <div class="form-actions admin-form-actions">
+
+
+          <button
+            class="button button-primary"
+            type="submit"
+          >
+
+            Сохранить профессию в БД
+
+            <span>→</span>
+
+          </button>
+
+
+          <a
+            class="button button-quiet"
+            href="/professions"
+          >
+
+            Отмена
+
+          </a>
+
+
+        </div>
+
+
+      </form>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+
+{% endblock %}

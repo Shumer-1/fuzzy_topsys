@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}
+Вход — Профивыбор
+{% endblock %}
+
+{% block content %}
+
+<section class="page-hero compact-hero">
+  <div class="container">
+
+    <div class="eyebrow">
+      Вход в сервис
+    </div>
+
+    <h1>
+      Выберите роль
+    </h1>
+
+    <p>
+      Для доступа к сервису необходимо войти.
+      По умолчанию выбрана роль пользователя.
+    </p>
+
+  </div>
+</section>
+
+
+<section class="section section-white login-section">
+
+  <div class="container login-container">
+
+    <div class="login-card">
+
+      <div class="login-icon">П</div>
+
+      <h2>
+        Войти в Профивыбор
+      </h2>
+
+      <p class="login-description">
+        Выберите режим работы.
+
+        Пользователь может просматривать каталог
+        и подбирать профессию.
+
+        Администратор дополнительно может
+        добавлять и удалять профессии.
+      </p>
+
+
+      {% if error %}
+
+      <div class="login-error" role="alert">
+        {{ error }}
+      </div>
+
+      {% endif %}
+
+
+      <form
+        method="post"
+        action="/login"
+        class="login-form"
+      >
+
+        <fieldset class="role-options">
+
+          <legend>
+            Роль
+          </legend>
+
+
+          <!-- Пользователь выбран по умолчанию -->
+
+          <label class="role-option">
+
+            <input
+              type="radio"
+              name="role"
+              value="user"
+              {% if selected_role == 'user' %}
+              checked
+              {% endif %}
+            >
+
+            <span class="role-option-content">
+
+              <strong>
+                Пользователь
+              </strong>
+
+              <small>
+                Просмотр профессий и подбор
+                по семи критериям
+              </small>
+
+            </span>
+
+          </label>
+
+
+          <!-- Администратор -->
+
+          <label class="role-option">
+
+            <input
+              type="radio"
+              name="role"
+              value="admin"
+              {% if selected_role == 'admin' %}
+              checked
+              {% endif %}
+            >
+
+            <span class="role-option-content">
+
+              <strong>
+                Администратор
+              </strong>
+
+              <small>
+                Все возможности пользователя,
+                добавление и удаление профессий
+              </small>
+
+            </span>
+
+          </label>
+
+        </fieldset>
+
+
+        <input
+          type="hidden"
+          name="next"
+          value="{{ next_url }}"
+        >
+
+
+        <button
+          class="button button-primary"
+          type="submit"
+        >
+          Войти <span>→</span>
+        </button>
+
+      </form>
+
+
+      <div class="login-footnote">
+
+        Учебный режим ролей без пароля:
+        выбор роли не подтверждает личность.
+
+        Для реального публичного сервиса
+        права администратора необходимо
+        защищать отдельной аутентификацией.
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+{% endblock %}
